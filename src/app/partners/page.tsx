@@ -48,7 +48,7 @@ const warehouses = [
   {
     name: "โกดังสั่งสร้าง (Built-to-Suit) — บ้านพรุ-บ้านไร่",
     tag: "ออกแบบตามธุรกิจของคุณ",
-    img: undefined as string | undefined,
+    img: "s2000-baanru-drone" as string | undefined,
     imgAlt: "ที่ดินสร้างโกดังตามสั่ง S-2000 บ้านพรุ-บ้านไร่ ติดถนนกาญจนวนิช มุมมองโดรน",
     imgLabel: "โกดังบ้านพรุ-บ้านไร่",
     size: "1,000 – 32,000 ตร.ม.",
