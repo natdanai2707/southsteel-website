@@ -731,6 +731,10 @@ a { color: inherit; cursor: pointer; }
 .prose ul, .prose ol { padding-left: var(--s3); margin-bottom: var(--s3); }
 .prose li { margin-bottom: 8px; font-size: 17px; line-height: 1.8; }
 .prose a { color: var(--amber); font-weight: 600; }
+.prose figure { margin: 0 0 var(--s3); }
+.prose figure img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: 8px; }
+.prose figcaption { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--gray); }
+.prose figcaption a { font-weight: 400; text-decoration: underline; }
 .prose strong { color: var(--navy); }
 .prose .table-scroll { margin-bottom: var(--s3); }
 
