@@ -74,6 +74,35 @@ function Block({ block }: { block: ArticleBlock }) {
           </table>
         </div>
       );
+    case "img":
+      return (
+        <figure>
+          <Image
+            src={block.src || ""}
+            alt={block.alt || ""}
+            width={block.width}
+            height={block.height}
+            sizes="(max-width: 767px) 100vw, 760px"
+          />
+          <figcaption>
+            {block.caption}
+            {block.credit && (
+              <>
+                {" "}
+                ภาพ:{" "}
+                <a href={block.credit.href} target="_blank" rel="noopener noreferrer">
+                  {block.credit.text}
+                </a>{" "}
+                (
+                <a href={block.credit.licenseHref} target="_blank" rel="noopener noreferrer">
+                  {block.credit.license}
+                </a>
+                , ปรับขนาดจากต้นฉบับ)
+              </>
+            )}
+          </figcaption>
+        </figure>
+      );
     default:
       return <p dangerouslySetInnerHTML={{ __html: keepHtml(block.html || "") }} />;
   }
@@ -93,7 +122,7 @@ export default async function BlogArticlePage({ params }: Props) {
     description: article.description,
     image: `${SITE_URL}${article.cover}`,
     datePublished: article.date,
-    dateModified: article.date,
+    dateModified: article.updated || article.date,
     inLanguage: "th",
     author: { "@type": "Organization", name: COMPANY_TH, url: SITE_URL },
     publisher: {
@@ -122,6 +151,14 @@ export default async function BlogArticlePage({ params }: Props) {
             เผยแพร่{" "}
             {new Date(article.date).toLocaleDateString("th-TH", { year: "numeric", month: "long", day: "numeric" })}
           </time>{" "}
+          {article.updated && (
+            <>
+              · อัปเดต{" "}
+              <time dateTime={article.updated}>
+                {new Date(article.updated).toLocaleDateString("th-TH", { year: "numeric", month: "long", day: "numeric" })}
+              </time>{" "}
+            </>
+          )}
           · โดยทีมงานเหล็กใต้
         </p>
       </PageHeader>
